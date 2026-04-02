@@ -136,3 +136,43 @@
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+.rbc-header {
+  @apply text-sm font-normal text-muted-foreground pb-4 border-b-0;
+}
+
+.rbc-header + .rbc-header {
+  @apply border-l-0;
+}
+
+.rbc-button-link {
+  @apply text-sm font-normal text-muted-foreground;
+}
+
+.rbc-month-row {
+  @apply min-h-[180px] h-full border-t border-x;
+}
+
+.rbc-month-row:last-of-type {
+  @apply border-b rounded-b-md;
+}
+
+:not(.rbc-month-row ~ .rbc-month-row).rbc-month-row {
+  @apply rounded-t-md;
+}
+
+.rbc-month-view {
+  @apply border-none;
+}
+
+.rb-date-cell {
+  @apply p-2;
+}
+
+.rb-today {
+  background: inherit;
+}
+
+.rb-off-range-bg {
+  background: inherit;
+}

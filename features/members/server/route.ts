@@ -6,7 +6,7 @@ import { z } from "zod"
 import { getMember } from "../utils";
 import { DATABASE_ID, MEMBERS_ID } from "@/config";
 import { Query } from "node-appwrite";
-import { MemberRole } from "../types";
+import { Member, MemberRole } from "../types";
 const app = new Hono()
     .get("/", sessionMiddleware, zValidator("query", z.object({
         workspaceId: z.string()
@@ -25,7 +25,7 @@ const app = new Hono()
             return c.json({ error: "Unauthorized" }, 401)
         }
 
-        const members = await tablesDB.listRows({
+        const members = await tablesDB.listRows<Member>({
             databaseId: DATABASE_ID,
             tableId: MEMBERS_ID,
             queries: [
